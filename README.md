@@ -35,12 +35,22 @@ Seçilen model: Logistic Regression (`class_weight="balanced"`), eşik 0.6.
 - Modelle ilişkili en güçlü işaretler: kısa müşteri süresi, aylık sözleşme, fiber optik internet, bağımlısı olmama.
 
 ![Sözleşme ve internet hizmetine göre churn](reports/figures/churn_by_contract_internet.png)
+## Uygulama
+Eğitilmiş modeli kullanan basit bir Streamlit arayüzü: müşteri bilgilerini girince risk skorunu ve "riskli / düşük risk" sonucunu gösterir.
+
+```
+streamlit run dashboard/app.py
+```
+
+![Streamlit uygulaması](reports/figures/app_screenshot.png)
 
 ## Proje yapısı
 ```
 data/raw/          ham veri (repoda yok)
 data/processed/    temizlenmiş veri
-notebooks/         01 veri anlama, 02 temizleme, 03 EDA, 04 modelleme
+notebooks/         01 veri anlama, 02 temizleme, 03 EDA, 04 modelleme, 05 SQL
+sql/               SQL sorguları
+dashboard/         Streamlit uygulaması
 reports/           EDA bulguları ve grafikler
 models/            kaydedilmiş model ve metrikler
 requirements.txt   kütüphane sürümleri
@@ -54,7 +64,8 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 2. Ham veriyi indirip `data/raw/telco_customer_churn.csv` olarak koy (aşağıdaki kaynak bölümüne bak).
-3. Notebook'ları sırayla çalıştır: `01`, `02`, `03`, `04`.
+3. Notebook'ları sırayla çalıştır: `01`, `02`, `03`, `04`, `05`.
+4. Uygulama için: streamlit run dashboard/app.py
 
 ## Sınırlamalar
 - Veri sentetik ve tek bir anlık görüntü; sonuçlar gerçek bir operatöre genellenemez.
