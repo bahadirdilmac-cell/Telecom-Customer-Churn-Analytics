@@ -44,15 +44,37 @@ streamlit run dashboard/app.py
 
 ![Streamlit uygulaması](reports/figures/app_screenshot.png)
 
+## Power BI Dashboard
+
+Modelin ürettiği risk skorlarını Power BI'a aktararak tek sayfalık, filtrelenebilir bir dashboard hazırladım.
+
+![Power BI dashboard](reports/figures/powerbi_dashboard.png)
+
+**Dashboard'da neler var**
+
+- Özet kartlar: toplam müşteri, yüksek riskli müşteri sayısı, churn oranı, ortalama aylık ücret
+- Sözleşme tipi, müşteri süresi ve internet hizmetine göre churn oranı
+- Risk bandı dağılımı (Low / Medium / High)
+- En sık görülen 10 ayrılma nedeni
+- Sözleşme, internet hizmeti ve risk bandına göre filtreler
+
+**Notlar**
+
+- Risk skorları cross-validation (out-of-fold) ile üretildi: her müşteri, kendisini hiç görmemiş bir modelle skorlandı.
+- Ayrılma nedenleri modele girmedi, dashboard'da sadece açıklayıcı analiz için gösteriliyor.
+- Dashboard dosyası `powerbi/churn_dashboard.pbix`, veri hazırlığı `notebooks/06_powerbi_export.ipynb` içindedir.
+
 ## Proje yapısı
 ```
 data/raw/          ham veri (repoda yok)
 data/processed/    temizlenmiş veri
-notebooks/         01 veri anlama, 02 temizleme, 03 EDA, 04 modelleme, 05 SQL
+notebooks/         01 veri anlama, 02 temizleme, 03 EDA, 04 modelleme, 05 SQL, 06 Power BI aktarımı
 sql/               SQL sorguları
 dashboard/         Streamlit uygulaması
+powerbi/           Power BI dashboard (.pbix) ve veri
 reports/           EDA bulguları ve grafikler
 models/            kaydedilmiş model ve metrikler
+tests/             model testleri
 requirements.txt   kütüphane sürümleri
 ```
 
