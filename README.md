@@ -1,5 +1,6 @@
 # Telecom-Customer-Churn-Analytics
-# Telecom-Customer-Churn-Analytics
+
+**Canlı demo:** [telecom-churn-bahadir.streamlit.app](https://telecom-churn-bahadir.streamlit.app)
 
 Bir telekom şirketinde hangi müşterilerin ayrılmaya (churn) yakın olduğunu tahmin eden ve nedenlerini inceleyen uçtan uca veri analizi ve makine öğrenmesi projesi.
 
@@ -43,6 +44,7 @@ streamlit run dashboard/app.py
 ```
 
 ![Streamlit uygulaması](reports/figures/app_screenshot.png)
+Uygulama ücretsiz barındırma kullandığı için bir süre açılmadıysa uykuya geçer. "Yes, get this app back up!" düğmesine basmanız yeterlidir.
 
 ## Power BI Dashboard
 
